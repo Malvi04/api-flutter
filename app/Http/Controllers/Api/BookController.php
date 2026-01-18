@@ -16,17 +16,17 @@ class BookController extends Controller
     {
         $query = Book::with('category');
 
-        // 🔍 search judul
+        //  search judul
         if ($request->search) {
             $query->where('title', 'like', '%' . $request->search . '%');
         }
 
-        // 🎯 filter kategori
+        //  filter kategori
         if ($request->category_id) {
             $query->where('category_id', $request->category_id);
         }
 
-        // 📅 filter tahun
+        //  filter tahun
         if ($request->year) {
             $query->where('year', $request->year);
         }
